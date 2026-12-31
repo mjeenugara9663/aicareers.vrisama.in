@@ -24,7 +24,6 @@ const RZP_BASE = env("RAZORPAY_BASE", "https://api.razorpay.com/v1");
 const ORIGINS = ["https://ai.vrisama.in", "https://vrisama-interview.onrender.com", ...env("INTERVIEW_ORIGINS").split(",").map((x) => x.trim()).filter(Boolean)];
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const QUESTIONS = 5; // spoken
-const FULL = ["cloud"]; // fields whose career test also has quick questions with options
 // Prices. The page reads them from here.
 const PRICES: Record<string, number> = { interview: 2900, switch: 9900 }; // paise
 
@@ -95,7 +94,7 @@ async function status(user: string) {
     }
   }
   const open = await sb(`interview_sessions?user_id=eq.${user}&done=is.false&select=id&limit=1`);
-  return { ready: !!AI_KEY, sales, questions: QUESTIONS, full: FULL, open: open.length > 0, prices: PRICES, credits: await creditsOf(user),
+  return { ready: !!AI_KEY, sales, questions: QUESTIONS, full: await fullFields(), open: open.length > 0, prices: PRICES, credits: await creditsOf(user),
     reports: await sb(`interview_reports?user_id=eq.${user}&select=id,kind,category,created_at&order=created_at.desc&limit=30`) };
 }
 
@@ -266,9 +265,11 @@ function cleanProfile(p: any) {
 const shuffle = <T>(a: T[]) => a.map((x) => [Math.random(), x] as [number, T]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
 const bandOf = (s: any) => s.path === "grow" ? (s.target_level === "manager" ? "manager" : ["l1", "l2"].includes(s.target_level) ? "junior" : "senior")
   : s.path === "switch" || ["No experience", "0 to 2 years", null].includes(s.profile.experience) ? "junior" : "senior";
+// Fields that have enough quick questions with options (a database view, so adding questions needs no new code).
+const fullFields = async () => (await sb("interview_full?select=category")).map((x: any) => x.category);
 // Ten quick questions, spread over the topics. "order" is how the four options are shown; the right one is 0.
 async function pickQuiz(s: any) {
-  if (s.kind !== "switch" || !FULL.includes(s.category)) return [];
+  if (s.kind !== "switch" || !(await fullFields()).includes(s.category)) return [];
   const rows = shuffle(await sb(`interview_options?category=eq.${s.category}&band=eq.${bandOf(s) === "junior" ? "junior" : "senior"}&select=id,topic`) as any[]);
   const topics = [...new Set(rows.map((x) => x.topic))], out: any[] = [];
   while (out.length < 10 && rows.length) for (const t of topics) { const i = rows.findIndex((x) => x.topic === t); if (i >= 0 && out.length < 10) out.push(rows.splice(i, 1)[0]); }
@@ -331,8 +332,9 @@ async function pickBank(user: string, s: any): Promise<{ id: string; question: s
     if (s.quiz.length && s.focus === "mixed") {
       // The full test: technical questions for the level, then one personal question.
       const band = bandOf(s), one = (id: string) => rows.find((x: any) => x.id === id);
-      const lead = band === "manager" ? pool((x) => x.level === "manager").slice(0, 2) : s.path === "switch" ? [one("any-switch1")] : [];
-      const set = [...lead, ...(band === "junior" ? core : hard).slice(0, 3 - lead.length), one(band === "junior" ? "any-improve" : "any-achieve")];
+      const opening = band === "manager" ? pool((x) => x.level === "manager").slice(0, 2) : s.path === "switch" ? [one("any-switch1")] : [];
+      const base = [...lead, ...(band === "junior" ? core : [...hard, ...core])];
+      const set = [...opening, ...base.slice(0, 3 - opening.length), one(band === "junior" ? "any-improve" : "any-achieve")];
       if (set.length === BANKED && set.every(Boolean)) return set.map((x: any) => ({ id: x.id, question: x.question, topic: x.topic }));
     }
     const shape = s.focus === "technical" ? "PTTT" : s.focus === "behavioral" ? "PBBB" : mixed;
