@@ -1,4 +1,4 @@
-// Mock interview backend for interview.vrisama.in. POST JSON { action, ... } with the signed-in
+// Mock interview backend for ai.vrisama.in. POST JSON { action, ... } with the signed-in
 // person's Supabase access token as "Authorization: Bearer ...".
 // actions: status, buy, settle, start, answer, finish, report, delete_report. Starting costs 1 paid credit of its kind:
 // "interview" (interview with scores) or "switch" (career test: interview plus full report,
@@ -17,7 +17,7 @@ const REPORT_MODEL = env("INTERVIEW_REPORT_MODEL", "claude-sonnet-5-6"); // call
 const RZP_ID = env("RAZORPAY_KEY_ID");
 const RZP_SECRET = env("RAZORPAY_KEY_SECRET");
 const RZP_BASE = env("RAZORPAY_BASE", "https://api.razorpay.com/v1");
-const ORIGINS = ["https://interview.vrisama.in", "https://vrisama-interview.onrender.com", ...env("INTERVIEW_ORIGINS").split(",").map((x) => x.trim()).filter(Boolean)];
+const ORIGINS = ["https://ai.vrisama.in", "https://vrisama-interview.onrender.com", ...env("INTERVIEW_ORIGINS").split(",").map((x) => x.trim()).filter(Boolean)];
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const QUESTIONS = 5;
 // Prices. The page reads them from here.

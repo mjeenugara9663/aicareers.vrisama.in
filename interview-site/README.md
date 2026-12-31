@@ -1,4 +1,6 @@
-# interview.vrisama.in
+# ai.vrisama.in
+
+The live copy is served from the `AI-Readiness-360` repo. Copy this folder there after a change.
 
 Career test (₹99: interview and full report) and mock interview (₹29), in English, Kannada and Hindi.
 
