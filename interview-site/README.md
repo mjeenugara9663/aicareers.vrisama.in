@@ -6,7 +6,8 @@ Career test (₹99: interview and full report) and mock interview (₹29), in En
 
 - Page: this folder, a static site with no build step.
 - Backend: `supabase/functions/interview` (deploy with JWT verification off; it checks the sign-in itself).
-- Database: `supabase/migrations/20261231160000_mock_interview.sql`.
+- Database: the three `supabase/migrations/20261231*` files (tables, question bank, admins).
+- Question audio: public storage bucket `interview-audio`, one `<question id>.mp3` each. English only so far; Kannada and Hindi questions are written live.
 - Secrets in Supabase: `AICREDITS_API_KEY` (or `ANTHROPIC_API_KEY`), `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`. Optional: `INTERVIEW_ORIGINS`, `INTERVIEW_MODEL`, `INTERVIEW_REPORT_MODEL`.
 - Prices: `PRICES` at the top of the function.
 - Supabase Auth: add the site address to the allowed redirect URLs.

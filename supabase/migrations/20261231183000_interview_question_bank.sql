@@ -1,0 +1,122 @@
+-- Fixed interview questions with recorded audio. Read by the edge function only.
+-- The recordings live in the public storage bucket interview-audio as <id>.mp3 (voice: Anurag, AI Awaaz).
+-- A question is used only when has_audio is true, so set it after uploading its file.
+create table public.interview_questions (
+  id text primary key,                 -- e.g. cloud-1, cloud-s1 (senior), any-switch1 (shared)
+  category text not null,
+  level text not null check (level in ('core','senior','shared')),
+  language text not null default 'en' check (language in ('en','kn','hi')),
+  question text not null,
+  has_audio boolean not null default false
+);
+alter table public.interview_questions enable row level security;
+revoke all on public.interview_questions from public, anon, authenticated;
+grant select, insert, update, delete on public.interview_questions to service_role;
+
+-- bank: the saved questions picked for this interview. spend_id: the credit to give back if the AI never answers.
+alter table public.interview_sessions add column bank jsonb not null default '[]', add column spend_id bigint;
+
+do $$ begin
+  if to_regclass('storage.buckets') is not null then
+    insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+    values ('interview-audio', 'interview-audio', true, 2097152, array['audio/mpeg']) on conflict (id) do nothing;
+  end if;
+end $$;
+
+insert into public.interview_questions (id, category, level, question) values
+('ai-1','ai','core','How do you know if a model has overfitted, and what would you do about it?'),
+('ai-2','ai','core','Explain precision and recall using an example of fraud detection.'),
+('ai-3','ai','core','You have very little labelled data. How would you still build a useful first version?'),
+('ai-4','ai','core','How would you reduce wrong answers from a chatbot that uses company documents?'),
+('ai-5','ai','core','How would you explain a model''s decision to a person who does not work in technology?'),
+('ai-s1','ai','senior','Design a recommendation system for an online store. How would you measure if it works?'),
+('ai-s2','ai','senior','A model that worked well six months ago now makes poor predictions. How would you investigate?'),
+('any-cue','any','shared','Now the last question. It is about your own experience. Please read it on the screen.'),
+('any-grow1','any','shared','What do you already do today that belongs to the next level?'),
+('any-grow2','any','shared','Why are you ready for a bigger role now? Give one example of work you led.'),
+('any-intro1','any','shared','Please introduce yourself. What work do you do now, and what are you looking for next?'),
+('any-intro2','any','shared','Walk me through your experience, and tell me why this role interests you.'),
+('any-personal1','any','shared','Tell me about a time you made a mistake at work. What did you do next?'),
+('any-personal2','any','shared','Tell me about a disagreement with a colleague, and how it ended.'),
+('any-personal3','any','shared','Tell me about something difficult that you learned quickly. How did you do it?'),
+('any-personal4','any','shared','Describe a day when you had too much work. How did you decide what to do first?'),
+('any-personal5','any','shared','Tell me about a time you explained something difficult in simple words.'),
+('any-switch1','any','shared','Why do you want to change your field now, and what have you already done to prepare?'),
+('any-switch2','any','shared','Which skills from your current work will help you in this new field? Give one example.'),
+('cloud-1','cloud','core','A website on a cloud virtual machine has stopped responding. How would you find the cause?'),
+('cloud-2','cloud','core','What is a virtual network, and why would you split it into subnets?'),
+('cloud-3','cloud','core','How would you keep the cloud bill under control for a small team?'),
+('cloud-4','cloud','core','Why do teams write infrastructure as code instead of clicking in the portal?'),
+('cloud-5','cloud','core','A new release has broken the live application. How would you bring it back safely?'),
+('cloud-s1','cloud','senior','Design a web application that must keep running if one cloud region fails. What trade-offs would you explain?'),
+('cloud-s2','cloud','senior','How would you plan moving fifty on-premises servers to the cloud with little downtime?'),
+('data-1','data','core','Sales fell by twenty percent last month. How would you use data to find out why?'),
+('data-2','data','core','What is the difference between an inner join and a left join? When would you choose each?'),
+('data-3','data','core','You find missing and duplicate values in a customer file. What do you do with them?'),
+('data-4','data','core','A manager wants a dashboard with thirty charts. How do you respond?'),
+('data-5','data','core','When can an average mislead people, and what would you show instead?'),
+('data-s1','data','senior','Two teams report different revenue numbers. How would you build one trusted source for the company?'),
+('data-s2','data','senior','How would you test whether a price change really increased profit?'),
+('engineering-1','engineering','core','Which branch of engineering do you work in, and which project taught you the most?'),
+('engineering-2','engineering','core','A machine on the line stops twice a week. How would you find the root cause?'),
+('engineering-3','engineering','core','How do you check that a drawing is correct before work starts?'),
+('engineering-4','engineering','core','Tell me about a safety risk you noticed, or would look for, on a site or shop floor.'),
+('engineering-5','engineering','core','How do you choose between two materials for the same part or structure?'),
+('engineering-s1','engineering','senior','A project is three weeks late and over budget. How would you bring it back under control?'),
+('engineering-s2','engineering','senior','How would you redesign a process to reduce waste without lowering quality?'),
+('finance-1','finance','core','How are the profit and loss statement, the balance sheet and cash flow connected?'),
+('finance-2','finance','core','A company shows a profit but has no cash. How can that happen?'),
+('finance-3','finance','core','How would you reconcile a bank statement that does not match the books?'),
+('finance-4','finance','core','How does input tax credit work under GST? Use a simple example.'),
+('finance-5','finance','core','A customer is asking for a loan. What would you check before you recommend it?'),
+('finance-s1','finance','senior','How would you shorten the month-end closing from ten days to five?'),
+('finance-s2','finance','senior','How would you build a cash flow forecast for a growing business with late-paying customers?'),
+('hr-1','hr','core','How would you handle two employees who refuse to work together?'),
+('hr-2','hr','core','A good candidate has rejected your offer. What do you do next?'),
+('hr-3','hr','core','How do you check that an interview is fair to every candidate?'),
+('hr-4','hr','core','An employee shares a complaint and asks you to keep it secret. How do you respond?'),
+('hr-5','hr','core','Many new joiners leave within three months. How would you find out why?'),
+('hr-s1','hr','senior','How would you design a performance review process that people trust?'),
+('hr-s2','hr','senior','A department must cut costs by fifteen percent. How would you plan it with its leaders?'),
+('network-1','network','core','A user says a website works on their phone but not on the office network. How would you find the cause?'),
+('network-2','network','core','What happens between typing a web address and seeing the page?'),
+('network-3','network','core','What do DHCP and DNS do, and what breaks when each one fails?'),
+('network-4','network','core','Five users report slow computers at the same time. How do you handle the calls?'),
+('network-5','network','core','A user cannot log in ten minutes before an important meeting. What do you do?'),
+('network-s1','network','senior','How would you design the network for a new office of three hundred people with two internet links?'),
+('network-s2','network','senior','How would you reduce repeat support tickets across a whole company?'),
+('sales-1','sales','core','A customer says your product is too expensive. What do you say next?'),
+('sales-2','sales','core','You have fifty new leads and time to call ten. How do you choose?'),
+('sales-3','sales','core','An online ad gets many clicks but very few sales. What would you check?'),
+('sales-4','sales','core','Sell me a product you use every day, in one minute.'),
+('sales-5','sales','core','How would you win back a customer who left after a bad experience?'),
+('sales-s1','sales','senior','How would you plan the launch of a new product with a small budget?'),
+('sales-s2','sales','senior','Your team has missed its target for two quarters. What would you change first?'),
+('security-1','security','core','An employee says they clicked a link in a strange email. What are your first three steps, and why that order?'),
+('security-2','security','core','What is the difference between authentication and authorization? Give an example from a normal office.'),
+('security-3','security','core','You see hundreds of failed logins on one account at night. How would you decide if it is an attack?'),
+('security-4','security','core','How would you explain multi-factor authentication to a manager who finds it annoying?'),
+('security-5','security','core','A server has a critical security update, but the business says it cannot restart. What do you do?'),
+('security-s1','security','senior','How would you design access control for a company with five hundred staff and many contractors?'),
+('security-s2','security','senior','How would you lead the response to a ransomware attack, from the first hour to the final review?'),
+('software-1','software','core','How do you find and fix a bug that happens only sometimes?'),
+('software-2','software','core','When would you use an array, and when would you use a hash map? Give a real example.'),
+('software-3','software','core','A page that lists orders has become very slow. Where would you look first?'),
+('software-4','software','core','What makes an API easy for other developers to use?'),
+('software-5','software','core','How do you decide what to test before you release a change?'),
+('software-s1','software','senior','Design a service that shortens links for ten million users. What would you build first, and why?'),
+('software-s2','software','senior','How would you split a large old application into smaller services without stopping new features?'),
+('support-1','support','core','An angry customer has called for the third time about the same problem. How do you begin?'),
+('support-2','support','core','How do you explain a technical step to a customer who is not confident with technology?'),
+('support-3','support','core','A customer wants a refund that the policy does not allow. What do you say?'),
+('support-4','support','core','You are handling a long call while the queue is growing. How do you manage your time?'),
+('support-5','support','core','You do not know the answer to a customer''s question. What do you do?'),
+('support-s1','support','senior','Customer satisfaction on your team has dropped. How would you find the reason and fix it?'),
+('support-s2','support','senior','How would you train a new team to handle calls well within two weeks?'),
+('testing-1','testing','core','How would you test the login page of a banking app?'),
+('testing-2','testing','core','A developer says your bug is not a bug. How do you handle it?'),
+('testing-3','testing','core','What is the difference between smoke testing and regression testing?'),
+('testing-4','testing','core','You have one day to test a release that needs three. What do you test first?'),
+('testing-5','testing','core','Which tests would you automate first, and which would you leave manual?'),
+('testing-s1','testing','senior','How would you build a test strategy for a product that releases every week?'),
+('testing-s2','testing','senior','Automated tests are failing at random and the team ignores them. How would you fix this?');

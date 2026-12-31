@@ -239,8 +239,9 @@ const ERRORS = {
   sales_off:'Payments are not switched on yet.', not_ready:'Interviews are not switched on yet.', too_many:'Too many tries today. Try again tomorrow.',
   payment_service:'The payment service did not reply. Try again in a minute.', ai_failed:'The interviewer did not reply. Try again; nothing extra is charged.',
   expired:'This interview has ended or expired. Start a new one.', retries:'This interview has had too many retries. End it to get your report.',
+  refunded:'The interviewer is not available right now. Your payment is safe: this one is back in your account. Try again later.',
   busy:'Still reading your last answer. Try again in a moment.', answer:'Speak or type an answer first.'};
-let lang = 'en', user = null, session, total = 5, step = 1, question = '', result = null, turns = [], credits = { interview:0, switch:0 }, prices = {}, kind = 'switch', canPay = false, busy = false;
+let lang = 'en', user = null, session, total = 5, step = 1, question = '', audio = null, result = null, turns = [], credits = { interview:0, switch:0 }, prices = {}, kind = 'switch', canPay = false, busy = false;
 
 async function api(action, data = {}) {
   let r, j;
@@ -266,7 +267,7 @@ async function refresh() {
   try {
     const s = await api('status'); prices = s.prices; canPay = s.sales && s.ready; total = s.questions;
     for (const k in prices) $('p_' + k).textContent = '₹' + prices[k] / 100;
-    setCredits(s.credits); listReports(s.reports); $('setupMsg').textContent = canPay ? '' : ERRORS[s.ready ? 'sales_off' : 'not_ready'];
+    setCredits(s.credits); listReports(s.reports); $('setupMsg').textContent = !s.ready ? ERRORS.not_ready : canPay || s.credits.switch || s.credits.interview ? '' : ERRORS.sales_off;
   } catch (e) { $('balance').textContent = ''; $('setupMsg').textContent = e.message; }
 }
 const checkout = () => window.Razorpay ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://checkout.razorpay.com/v1/checkout.js'; s.onload = ok; s.onerror = () => { s.remove(); no(new Error('The payment window did not load. Check your internet and try again.')); }; document.head.append(s); });
@@ -357,11 +358,11 @@ $('form').onsubmit = async e => {
   const path = document.querySelector('[name=path]:checked').value;
   if (kind === 'switch' && path === 'grow' && $('nowLevel').value === $('nextLevel').value) { msg.textContent = ERRORS.level; return; }
   busy = true; msg.textContent = ''; btn.disabled = true; btn.textContent = credits[kind] ? 'Preparing your first question…' : 'Opening payment…';
-  speak(''); // lets phones play the voice later, because this runs inside the tap
+  speak(''); play(SILENCE); // lets phones play the voice later, because this runs inside the tap
   try {
     if (!credits[kind]) { await buy(); return; }
     const r = await api('start', { kind, category:field, job_description:jd, language:lang, focus:$('focus').value, resume:$('resume').value, goal:$('goal').value, path, current_level:$('nowLevel').value, target_level:$('nextLevel').value });
-    session = r.session; total = r.total; question = r.question; step = 1; turns = []; setCredits({ ...credits, [kind]:r.credits_left }); ask();
+    session = r.session; total = r.total; question = r.question; audio = r.audio; step = 1; turns = []; setCredits({ ...credits, [kind]:r.credits_left }); ask();
   } catch (err) { msg.textContent = err.message; if (err.code === 'no_credits') setCredits({ ...credits, [kind]:0 }); }
   finally { busy = false; btn.disabled = false; startLabel(); }
 };
@@ -369,6 +370,11 @@ $('form').onsubmit = async e => {
 // ---------- voice ----------
 const synth = window.speechSynthesis, Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
 let rec = null;
+// Saved questions play from recorded clips. One player is reused, because phones only allow sound from a player that was started by a tap.
+const clip = new Audio(), SILENCE = 'data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
+const hush = () => { clip.pause(); if (synth) synth.cancel(); };
+function play(src) { clip.src = src; clip.play().catch(() => {}); }
+const sayQuestion = () => { hush(); if (audio) play(`${PROJECT}/storage/v1/object/public/interview-audio/${audio}.mp3`); else speak(question); };
 function speak(t) {
   if (!synth) return; synth.cancel();
   const u = new SpeechSynthesisUtterance(t.replace(/\[[^\]]*\]/g, '')), vs = synth.getVoices(); u.lang = CODES[lang];
@@ -380,7 +386,7 @@ function stopMic() { const r = rec; rec = null; if (r) { r.onresult = r.onend = 
 if (!Rec) $('mic').hidden = true;
 $('mic').onclick = () => {
   if (rec) { const r = rec; try { r.stop(); } catch {} return; }
-  if (synth) synth.cancel(); $('roomMsg').textContent = '';
+  hush(); $('roomMsg').textContent = '';
   const r = rec = new Rec(); r.lang = CODES[lang]; r.continuous = true; r.interimResults = true;
   let base = $('answer').value.trim(); if (base) base += ' ';
   r.onresult = e => { let t = ''; for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript + (e.results[i].isFinal ? ' ' : ''); $('answer').value = (base + t).replace(/\s+/g, ' '); };
@@ -393,24 +399,24 @@ $('mic').onclick = () => {
 function ask() {
   show('room'); result = null; $('result').hidden = true; $('answerBox').hidden = false; $('answer').value = ''; $('roomMsg').textContent = '';
   $('steps').replaceChildren(...Array.from({ length:total }, (_, i) => { const x = document.createElement('i'); x.className = i + 1 < step ? 'past' : i + 1 === step ? 'on' : ''; return x; }));
-  $('qNo').textContent = `Question ${step} of ${total}`; $('question').textContent = question; $('question').lang = lang; speak(question);
+  $('qNo').textContent = `Question ${step} of ${total}`; $('question').textContent = question; $('question').lang = lang; sayQuestion();
 }
-$('replay').onclick = () => speak(question);
+$('replay').onclick = sayQuestion;
 $('submit').onclick = async () => {
-  if (busy) return; stopMic(); if (synth) synth.cancel();
+  if (busy) return; stopMic(); hush();
   const a = $('answer').value.trim(); if (!a) { $('roomMsg').textContent = ERRORS.answer; return; }
   busy = true; $('roomMsg').textContent = ''; $('submit').disabled = $('mic').disabled = $('end').disabled = true; $('submit').textContent = 'Reading your answer…';
   try {
     result = await api('answer', { session, step, answer:a });
     turns.push({ question, answer:a, score:result.score, feedback:result.feedback, sample_answer:result.sample_answer });
     $('score').textContent = result.score; $('feedback').textContent = result.feedback; $('better').textContent = result.sample_answer; $('feedback').lang = $('better').lang = lang;
-    $('next').textContent = result.done ? 'See my results' : 'Next question'; $('answerBox').hidden = true; $('result').hidden = false; $('result').focus({ preventScroll:true }); $('result').scrollIntoView(); speak(result.feedback);
-  } catch (e) { $('roomMsg').textContent = e.message; }
+    $('next').textContent = result.done ? 'See my results' : 'Next question'; $('answerBox').hidden = true; $('result').hidden = false; $('result').focus({ preventScroll:true }); $('result').scrollIntoView(); if (!audio) speak(result.feedback);
+  } catch (e) { if (e.code === 'refunded') { setCredits({ ...credits, [kind]:credits[kind] + 1 }); show('setup'); $('setupMsg').textContent = e.message; $('setupMsg').scrollIntoView({ block:'center' }); } else $('roomMsg').textContent = e.message; }
   finally { busy = false; $('submit').disabled = $('mic').disabled = $('end').disabled = false; $('submit').textContent = 'Submit answer'; }
 };
-$('next').onclick = () => { if (!result) return; if (synth) synth.cancel(); if (result.done) return finish(); step++; question = result.question; ask(); };
+$('next').onclick = () => { if (!result) return; hush(); if (result.done) return finish(); step++; question = result.question; audio = result.audio; ask(); };
 $('end').onclick = async () => {
-  if (busy) return; stopMic(); if (synth) synth.cancel();
+  if (busy) return; stopMic(); hush();
   if (result && result.done) return finish();
   if (!confirm(turns.length ? 'End now and get results for your answers so far?' : 'End this interview? The credit has been used.')) return;
   if (turns.length) return finish();
