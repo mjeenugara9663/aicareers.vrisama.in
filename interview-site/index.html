@@ -48,8 +48,8 @@ h1 em{display:inline-block;font:italic 700 1.06em/1.05 "Playfair Display",Georgi
 .langs input,.fields input{position:absolute;opacity:0;pointer-events:none}
 .langs label:has(:checked){background:var(--violet);border-color:var(--violet);color:#fff}
 .langs label:has(:focus-visible),.fields label:has(:focus-visible){outline:3px solid var(--pink);outline-offset:2px}
-picture{display:contents}picture source{display:none}.view{display:block;max-width:none;object-fit:cover;object-position:50% 0;width:calc(100% + 40px);height:270px;margin:18px -20px 0;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
-.card{position:relative;background:#fff;border-radius:18px;box-shadow:0 18px 44px #2a106033;padding:22px;margin:-92px 0 34px}
+picture{display:contents}picture source{display:none}.view{display:block;max-width:none;object-fit:cover;object-position:78% 0;width:calc(100% + 40px);height:310px;margin:18px -20px 0;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
+.card{position:relative;background:#fff;border-radius:18px;box-shadow:0 18px 44px #2a106033;padding:22px;margin:-78px 0 34px}
 .card .tag{color:var(--violet);font-size:12px}.card .tag svg,.card .wk svg{width:23px;height:23px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .card h3{font-size:clamp(20px,5.4vw,24px);letter-spacing:-.03em;line-height:1.15;margin:10px 0 16px}
 .fit{display:flex;gap:20px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line)}.fit strong{display:block;font-size:17px}
@@ -112,7 +112,7 @@ input[type=file]::file-selector-button{font:inherit;font-weight:600;color:var(--
 .sheetR{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 20px;margin-top:22px}.sheetR h2{margin:4px 0 16px;font-size:26px;letter-spacing:-.03em}.sheetR h3{font-size:18px;line-height:1.35;margin:22px 0 6px}.sheetR ul{margin:0;padding-left:20px}.sheetR li{margin:6px 0}
 .eyebrow,.cap{color:var(--violet);font-size:13.5px;font-weight:700}.fine{color:var(--soft);font-size:14px;margin-top:14px}
 .glance{display:grid;grid-template-columns:1fr;background:#fff6ec;border-radius:14px;overflow:hidden}.glance>div{padding:18px}.big{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px}.big b{font-size:62px;line-height:1.05;font-weight:800;letter-spacing:-.045em}.big span{color:var(--violet);font-weight:700}
-#reportName{width:100%;max-width:300px;border:0;border-bottom:1px dashed var(--soft);border-radius:0;background:none;padding:4px 0;font-weight:700;font-size:18px}.goal{margin-top:6px}.art{display:block;width:100%;height:150px;object-fit:cover}
+#reportName{width:100%;max-width:300px;border:0;border-bottom:1px dashed var(--soft);border-radius:0;background:none;padding:4px 0;font-weight:700;font-size:18px}.goal{margin-top:6px}.art{display:block;width:100%;height:150px;object-fit:cover;object-position:85% 0}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:12px}.tiles div{background:var(--mist);border-radius:12px;padding:12px}.tiles div:last-child{background:var(--mint)}.tiles .cap{font-size:12.5px;line-height:1.25;min-height:2.5em}.brand{display:none}.tiles b{white-space:nowrap;font-size:clamp(17px,4.9vw,21px);font-weight:800;letter-spacing:-.02em}
 .note{background:var(--mint);border-radius:12px;padding:16px 18px;margin-top:20px}.note .cap,.turn>.cap{color:#0b6f69;display:block;margin-bottom:4px}
 .turn{padding:0 0 26px}.turn>p{margin:8px 0}.ask1{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:baseline;background:var(--mist);border-radius:10px;padding:11px 14px}.ask1 h3{margin:0;font-size:17px}.ask1 b{color:var(--violet);white-space:nowrap}.turn details{margin:8px 0 14px}.turn summary{cursor:pointer;color:var(--soft);text-decoration:underline;text-underline-offset:4px}.follow{color:var(--violet)}
@@ -148,7 +148,7 @@ footer a{color:var(--violet)}footer{color:var(--soft);font-size:14px;border-top:
 <label><input type="radio" name="lang" value="en" checked>English</label>
 <label lang="kn"><input type="radio" name="lang" value="kn">ಕನ್ನಡ</label>
 <label lang="hi"><input type="radio" name="lang" value="hi">हिन्दी</label></div></fieldset></div>
-<picture><source media="(min-width:960px)" srcset="img/sunrise.webp" width="1536" height="1024"><img class="view" src="img/sunrise-phone.webp" width="900" height="626" alt="" fetchpriority="high"></picture>
+<picture><source media="(min-width:960px)" srcset="img/sunrise-flag.webp" width="1536" height="1024"><img class="view" src="img/sunrise-flag-phone.webp" width="900" height="626" alt="" fetchpriority="high"></picture>
 <div class="card"><p class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zM15 2v5h5M9 13h7M9 17h7"/></svg>Example report</p>
 <h3>IT Support → Cloud Engineer</h3>
 <div class="fit"><div class="ring" role="img" aria-label="Example score: 62 percent"><span>62%</span></div><p><strong id="c1"></strong><span id="c2"></span></p></div>
@@ -517,7 +517,7 @@ function render(d) {
   // 1. At a glance
   let s = sheet((d.kind === 'switch' ? 'Career test, ' : 'Mock interview, ') + new Date(when ? when.created_at : Date.now()).toLocaleDateString('en-IN', { day:'numeric', month:'long', year:'numeric' }), 'Your interview at a glance');
   const top = en('div', '', 'glance'), left = el('div'), big = el('p', '', 'big'), art = el('img'), name = el('input'), key = 'name-' + (user || '');
-  art.className = 'art'; art.alt = ''; art.src = 'img/sunrise-phone.webp';
+  art.className = 'art'; art.alt = ''; art.src = 'img/sunrise-flag-phone.webp';
   name.id = 'reportName'; name.placeholder = 'Add your name'; name.maxLength = 60; name.setAttribute('aria-label', 'Your name on the report'); name.value = store.get(key) || ''; name.oninput = () => store.set(key, name.value);
   big.append(el('b', pc + '%'), el('span', `${points} / ${max} points`));
   left.append(el('p', 'Interview score', 'cap'), big, name, el('p', field + (level ? ', aiming for ' + level.textContent : ''), 'goal')); top.append(left, art);
