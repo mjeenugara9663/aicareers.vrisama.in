@@ -98,9 +98,12 @@ details{margin-top:22px}summary{cursor:pointer;font-weight:600;padding:6px 0}
 input[type=file]{display:block;width:100%;margin:10px 0}
 input[type=file]::file-selector-button{font:inherit;font-weight:600;color:var(--violet);background:var(--mist);border:1px solid #8d80ad;border-radius:8px;padding:9px 14px;margin-right:12px;cursor:pointer}
 #reports div{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line)}#reports button:first-child{text-align:left}
+#profileBox fieldset{margin-top:22px}.lg{font-weight:600;margin-bottom:8px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{background:#fff;border:2px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:15px}.chips label:hover{border-color:var(--violet)}.chips label:has(:checked){background:var(--violet);border-color:var(--violet);color:#fff}.chips input,.rate input{position:absolute;opacity:0;pointer-events:none}.chips label:has(:focus-visible),.rate label:has(:focus-visible){outline:3px solid var(--pink);outline-offset:2px}.chips label:has(:disabled){opacity:.45;cursor:default}
+.rate{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:7px 0}.rate div{display:flex;gap:5px}.rate label{width:38px;height:38px;display:grid;place-items:center;background:#fff;border:2px solid var(--line);border-radius:8px;font-weight:600;cursor:pointer}.rate label:hover{border-color:var(--violet)}.rate label:has(:checked){background:var(--violet);border-color:var(--violet);color:#fff}
+#quizOpts label{align-items:center}.quick{break-inside:avoid;border-top:1px solid var(--line);padding:12px 0}.quick p{margin-top:4px}.ok{color:#0b6f69;font-weight:700}.no{color:var(--red);font-weight:700}.vs{width:100%;border-collapse:collapse}.vs th,.vs td{text-align:left;padding:8px 6px;border-top:1px solid var(--line)}.vs tr>*+*{text-align:right;width:92px}
 /* interview and results */
 .steps{display:flex;gap:6px;margin:26px 0 14px}.steps i{height:8px;flex:1;border-radius:4px;background:var(--line)}.steps i.on{background:var(--pink)}.steps i.past{background:var(--violet)}
-#room h1.q{font-size:clamp(21px,5.4vw,28px);line-height:1.35;font-weight:700;margin:4px 0}
+#room h1.q,#quiz h1.q{font-size:clamp(21px,5.4vw,28px);line-height:1.35;font-weight:700;margin:4px 0}
 .mic{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--violet);border-radius:999px;padding:12px 24px;font-weight:700;cursor:pointer;margin:18px 0 12px}
 .mic::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--pink)}
 .mic.rec{background:var(--pink);border-color:var(--pink);color:#fff}.mic.rec::before{background:#fff;border-radius:3px}
@@ -111,7 +114,7 @@ input[type=file]::file-selector-button{font:inherit;font-weight:600;color:var(--
 .eyebrow,.cap{color:var(--violet);font-size:13.5px;font-weight:700}.fine{color:var(--soft);font-size:14px;margin-top:14px}
 .glance{display:grid;grid-template-columns:1fr;background:#fff6ec;border-radius:14px;overflow:hidden}.glance>div{padding:18px}.big{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px}.big b{font-size:62px;line-height:1.05;font-weight:800;letter-spacing:-.045em}.big span{color:var(--violet);font-weight:700}
 #reportName{width:100%;max-width:300px;border:0;border-bottom:1px dashed var(--soft);border-radius:0;background:none;padding:4px 0;font-weight:700;font-size:18px}.goal{margin-top:6px}.art{display:block;width:100%;height:150px}.art *{animation:none!important}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.tiles div{background:var(--mist);border-radius:12px;padding:12px}.tiles div:last-child{background:var(--mint)}.tiles .cap{font-size:12.5px;line-height:1.25;min-height:2.5em}.brand{display:none}.tiles b{white-space:nowrap;font-size:clamp(17px,4.9vw,21px);font-weight:800;letter-spacing:-.02em}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:12px}.tiles div{background:var(--mist);border-radius:12px;padding:12px}.tiles div:last-child{background:var(--mint)}.tiles .cap{font-size:12.5px;line-height:1.25;min-height:2.5em}.brand{display:none}.tiles b{white-space:nowrap;font-size:clamp(17px,4.9vw,21px);font-weight:800;letter-spacing:-.02em}
 .note{background:var(--mint);border-radius:12px;padding:16px 18px;margin-top:20px}.note .cap,.turn>.cap{color:#0b6f69;display:block;margin-bottom:4px}
 .turn{padding:0 0 26px}.turn>p{margin:8px 0}.ask1{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:baseline;background:var(--mist);border-radius:10px;padding:11px 14px}.ask1 h3{margin:0;font-size:17px}.ask1 b{color:var(--violet);white-space:nowrap}.turn details{margin:8px 0 14px}.turn summary{cursor:pointer;color:var(--soft);text-decoration:underline;text-underline-offset:4px}.follow{color:var(--violet)}
 .week h3{background:var(--mist);color:var(--violet);border-radius:8px;padding:7px 12px;font-size:16px}.week label{display:flex;gap:10px;align-items:baseline;padding:6px 4px;cursor:pointer}.week input{width:18px;height:18px;flex:none;accent-color:var(--violet);transform:translateY(3px)}.week b{flex:none;width:58px;white-space:nowrap;color:var(--violet)}.week input:checked~span{color:var(--soft)}
@@ -140,7 +143,7 @@ footer a{color:var(--violet)}footer{color:var(--soft);font-size:14px;border-top:
 <div class="hero"><div class="in">
 <div class="pitch"><p class="tag"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>AI career interview</p>
 <h1>Are you ready for your <em>next role?</em></h1>
-<p class="lead">Answer five interview questions. See which skills you already have, where you need practice, and what to work on over the next 30 days.</p>
+<p class="lead">Answer interview questions for your field. See which skills you already have, where you need practice, and what to work on over the next 30 days.</p>
 <div class="acts"><a class="cta" href="#form" data-kind="switch">Take the career test · ₹99 →</a><a class="see" href="#sample">View sample</a></div>
 <fieldset class="langs"><legend>Choose your interview language</legend><div>
 <label><input type="radio" name="lang" value="en" checked>English</label>
@@ -161,7 +164,7 @@ footer a{color:var(--violet)}footer{color:var(--soft);font-size:14px;border-top:
 </div></div>
 <div class="strip"><div><p><strong>Just want interview practice?</strong>Get a score and a short summary.</p><a href="#form" data-kind="interview">Mock interview · ₹29 →</a></div></div>
 <main>
-<section id="how"><h2>How it works</h2><div class="how"><ol><li><b>Tell us about you</b>Add your resume and the job you want next.</li><li><b>Answer five questions</b>Speak or type. You get a score and a stronger answer each time.</li><li><b>Get your report</b>See what carries over, what is missing, and a 30-day plan.</li></ol>
+<section id="how"><h2>How it works</h2><div class="how"><ol><li><b>Tell us about you</b>Add your resume and the job you want next.</li><li><b>Answer the questions</b>Speak or type. You get a score and a stronger answer each time.</li><li><b>Get your report</b>See what carries over, what is missing, and a 30-day plan.</li></ol>
 <div><div class="scene" id="scene"><p class="ask" id="sampleQ"></p><p class="say" id="sampleA"></p><p class="stamp" aria-label="Example score: 7 out of 10"><b>7</b>/10</p></div><p class="hint">Example question, answer and score</p></div></div></section>
 <section id="sample"><h2>Sample report</h2>
 <div class="sheet"><div class="fit"><div class="ring" role="img" aria-label="Example score: 62 percent"><span>62%</span></div><p><strong>Close, with two skills to build</strong>Your support work carries over well. Learn Azure networking and Terraform before you apply.</p></div>
@@ -170,6 +173,7 @@ footer a{color:var(--violet)}footer{color:var(--soft);font-size:14px;border-top:
 <h3>30-day plan</h3><ol><li><b>Days 1 to 7</b>Build a small network in Azure</li><li><b>Days 8 to 14</b>Rebuild it with Terraform</li><li><b>Days 15 to 30</b>Put it on GitHub, then apply</li></ol></div>
 <p class="hint">This is an example. Yours comes from your own answers and resume.</p></section>
 <span id="pricing"></span>
+<div class="note" id="openBox" hidden><b class="cap">You left an interview open</b><p>It is saved for 24 hours. Carry on from the same question.</p><button class="go" id="resumeBtn" type="button" style="margin-top:12px">Continue your interview</button></div>
 <form id="form">
 <fieldset><legend><h2>What do you want to take?</h2></legend><div class="kinds">
 <label><input type="radio" name="kind" value="switch" checked><span><strong>Career test</strong>Interview, scores and a full report with a 30-day plan</span><b id="p_switch">₹99</b></label>
@@ -178,10 +182,16 @@ footer a{color:var(--violet)}footer{color:var(--soft);font-size:14px;border-top:
 <fieldset><legend><h2 id="fieldTitle">Which field do you want to work in?</h2></legend><div class="fields" id="fields"></div></fieldset>
 <fieldset id="pathBox"><legend><h2>What is your next move?</h2></legend><div class="kinds two">
 <label><input type="radio" name="path" value="switch" checked><span><strong>Switch to a new field</strong>Example: support to cloud</span></label>
-<label><input type="radio" name="path" value="grow"><span><strong>Move up in my field</strong>Example: level 2 to level 3, or engineer to architect</span></label></div>
+<label><input type="radio" name="path" value="grow"><span><strong>Move up in my field</strong>Example: level 2 to level 3, or engineer to architect</span></label>
+<label><input type="radio" name="path" value="apply"><span><strong>Get a job in my field</strong>First job, a new company, or a return to work</span></label></div>
 <div class="levels" id="levels" hidden><div><label class="f" for="nowLevel">Your level now</label><select id="nowLevel"><option value="l1">Level 1</option><option value="l2" selected>Level 2</option><option value="l3">Level 3</option><option value="lead">Senior or team lead</option><option value="architect">Architect or subject expert</option><option value="manager">Manager</option></select></div>
 <div><label class="f" for="nextLevel">Level you want</label><select id="nextLevel"><option value="l1">Level 1</option><option value="l2">Level 2</option><option value="l3" selected>Level 3</option><option value="lead">Senior or team lead</option><option value="architect">Architect or subject expert</option><option value="manager">Manager</option></select></div></div></fieldset>
 <div id="aboutBox"><h2>About you</h2>
+<div id="profileBox"><p class="hint" style="margin-bottom:4px">Two minutes of ticks. Your questions, advice and plan are fitted to them.</p>
+<div class="levels"><div><label class="f" for="pExp">Your experience</label><select id="pExp"><option value="">Choose</option></select></div><div><label class="f" for="pTime">How soon do you want this?</label><select id="pTime"><option value="">Choose</option></select></div><div><label class="f" for="pDaily">Time to learn each day</label><select id="pDaily"><option value="">Choose</option></select></div></div>
+<fieldset><legend class="lg">Rate yourself today, from 1 (weak) to 5 (strong)</legend><div id="pRate"></div></fieldset>
+<fieldset><legend class="lg">Your biggest challenges, up to three</legend><div class="chips" id="pHard"></div></fieldset>
+<fieldset><legend class="lg">What have you already done at work?</legend><div class="chips" id="pDone"></div></fieldset></div>
 <label class="f" for="resume">Your resume</label><p class="hint">Upload a PDF, Word (.docx) or text file, or paste it. No resume? Write what you do now in a few lines.</p>
 <input type="file" id="file" accept=".pdf,.docx,.txt" aria-label="Upload resume"><p class="hint" id="fileMsg" role="status"></p>
 <textarea id="resume" maxlength="15000"></textarea>
@@ -189,7 +199,8 @@ footer a{color:var(--violet)}footer{color:var(--soft);font-size:14px;border-top:
 <label class="f" for="focus">Type of questions</label>
 <select id="focus"><option value="mixed">Technical and personal, mixed</option><option value="technical">Technical only</option><option value="behavioral">Personal and situational only</option></select>
 <details id="jdBox"><summary>Add a job description, or use one for a field not listed</summary><label class="f" for="jd">Job description</label><textarea id="jd" maxlength="8000"></textarea></details>
-<button class="go" id="startBtn">Start</button>
+<p class="hint" id="testNote" style="margin-top:22px"></p>
+<button class="go" id="startBtn" style="margin-top:12px">Start</button>
 <p class="msg" id="setupMsg" role="alert"></p>
 </form>
 <section id="account"><h2>Your account</h2>
@@ -203,6 +214,14 @@ footer a{color:var(--violet)}footer{color:var(--soft);font-size:14px;border-top:
 <p class="msg" id="authMsg" role="status"></p></section>
 <footer><p style="margin-bottom:12px"><a href="https://ai.vrisama.in/quiz/">Free quiz: how AI-ready are you?</a></p><p>Your resume and answers go to an AI service for scoring, with emails, phone numbers and links hidden. Your resume is deleted once your results are ready, or after about a day if you leave early. Results, including your answers, stay in your account until you delete them. Your browser may use its own online service to turn speech into text. AI scores and advice can be wrong, and a good score is not a job offer.</p></footer>
 </main></div>
+
+<main id="quiz" hidden>
+<div class="steps" id="quizSteps" aria-hidden="true"></div>
+<p class="hint" id="quizNo"></p>
+<form id="quizForm"><fieldset><legend><h1 class="q" id="quizQ" style="max-width:none;letter-spacing:0"></h1></legend><div class="kinds two" id="quizOpts" style="margin-top:18px"></div></fieldset>
+<button class="go" id="quizNext">Next question</button></form>
+<p class="msg" id="quizMsg" role="alert"></p>
+</main>
 
 <main id="room" hidden>
 <div class="steps" id="steps" aria-hidden="true"></div>
@@ -251,7 +270,7 @@ const ERRORS = {
   expired:'This interview has ended or expired. Start a new one.', retries:'This interview has had too many retries. End it to get your report.',
   refunded:'The interviewer is not available right now. Your payment is safe: this one is back in your account. Try again later.',
   busy:'Still reading your last answer. Try again in a moment.', answer:'Speak or type an answer first.'};
-let lang = 'en', user = null, session, total = 5, step = 1, question = '', audio = null, result = null, turns = [], credits = { interview:0, switch:0 }, prices = {}, kind = 'switch', canPay = false, busy = false;
+let lang = 'en', user = null, session, total = 5, step = 1, question = '', audio = null, result = null, turns = [], credits = { interview:0, switch:0 }, prices = {}, kind = 'switch', canPay = false, busy = false, full = [], quizN = 0;
 
 async function api(action, data = {}) {
   let r, j;
@@ -262,7 +281,7 @@ async function api(action, data = {}) {
   if (!r.ok) { const e = new Error(ERRORS[j.error] || 'Something went wrong. Try again.'); e.code = j.error; throw e; }
   return j;
 }
-const show = id => { for (const x of ['setup','room','done']) $(x).hidden = x !== id; scrollTo(0,0); };
+const show = id => { for (const x of ['setup','quiz','room','done']) $(x).hidden = x !== id; scrollTo(0,0); };
 const NAMES = { switch:'career test', interview:'mock interview' };
 const plural = (n, k) => `${n} ${NAMES[k]}${n === 1 ? '' : 's'}`;
 
@@ -275,7 +294,7 @@ function setCredits(c) {
 async function refresh() {
   if (!user) return;
   try {
-    const s = await api('status'); prices = s.prices; canPay = s.sales && s.ready; total = s.questions;
+    const s = await api('status'); prices = s.prices; canPay = s.sales && s.ready; total = s.questions; full = s.full || []; $('openBox').hidden = !s.open; testNote();
     for (const k in prices) $('p_' + k).textContent = '₹' + prices[k] / 100;
     setCredits(s.credits); listReports(s.reports); $('setupMsg').textContent = !s.ready ? ERRORS.not_ready : canPay || s.credits.switch || s.credits.interview ? '' : ERRORS.sales_off;
   } catch (e) { $('balance').textContent = ''; $('setupMsg').textContent = e.message; }
@@ -352,13 +371,26 @@ $('file').onchange = async () => {
 };
 
 // ---------- setup ----------
+const store = { get:k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set:(k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 for (const [k, v] of Object.entries(FIELDS)) { const l = document.createElement('label'), i = document.createElement('input'); i.type = 'radio'; i.name = 'field'; i.value = k; const g = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), d = document.createElementNS(g.namespaceURI, 'path'); g.setAttribute('viewBox', '0 0 24 24'); g.setAttribute('aria-hidden', 'true'); d.setAttribute('d', ICONS[k]); g.append(d); l.append(i, g, v); $('fields').append(l); }
 const CARD = { en:['Two skills to build','Azure networking and Terraform','Week 1','Build an Azure virtual network'], kn:['ಎರಡು skills ಕಲಿಯಬೇಕು','Azure networking ಮತ್ತು Terraform','ಮೊದಲ ವಾರ','ಒಂದು Azure virtual network ಮಾಡಿ'], hi:['दो skills सीखनी हैं','Azure networking और Terraform','पहला हफ़्ता','एक Azure virtual network बनाइए'] };
 const sample = () => { const x = $('scene'); [$('sampleQ').textContent, $('sampleA').textContent] = SAMPLES[lang]; x.lang = lang; CARD[lang].forEach((t, i) => { const c = $('c' + (i + 1)); c.textContent = t; c.lang = lang; }); x.classList.remove('play'); void x.offsetWidth; x.classList.add('play'); };
 document.querySelectorAll('[name=lang]').forEach(i => { i.onchange = () => { lang = i.value; sample(); }; if (i.checked) lang = i.value; }); sample();
+const PROFILE = { pExp:['No experience','0 to 2 years','3 to 5 years','6 to 10 years','11 to 15 years','16 years or more'], pTime:['Within 30 days','Within 3 months','Within 6 months','Within 12 months','Just exploring'], pDaily:['15 minutes','30 minutes','45 minutes','1 hour or more'],
+  pHard:['Technical knowledge','Communication','Interview nerves','Practical experience','Chances to lead','Career gap','Unclear direction','Getting shortlisted','Explaining my experience','Little time to learn'], pDone:['Working on my own','Talking to customers','Coordinating a team','Mentoring','Owning a project','Hiring','Managing people','Managing a budget','Business strategy'] };
+const RATED = { technical:'Technical knowledge', communication:'Communication', problem_solving:'Problem solving', leadership:'Leadership', decisions:'Decision making' };
+const mk = (tag, txt) => { const e = document.createElement(tag); if (txt) e.textContent = txt; return e; };
+for (const k of ['pExp','pTime','pDaily']) PROFILE[k].forEach(v => { const o = mk('option', v); o.value = v; $(k).append(o); });
+for (const k of ['pHard','pDone']) PROFILE[k].forEach(v => { const l = mk('label'), i = mk('input'); i.type = 'checkbox'; i.value = v; l.append(i, v); $(k).append(l); });
+$('pHard').onchange = () => { const on = $('pHard').querySelectorAll(':checked').length; $('pHard').querySelectorAll('input').forEach(i => i.disabled = on >= 3 && !i.checked); };
+for (const [k, name] of Object.entries(RATED)) { const w = mk('div'), d = mk('div'); w.className = 'rate'; w.setAttribute('role', 'radiogroup'); w.setAttribute('aria-label', name); for (let n = 1; n <= 5; n++) { const l = mk('label'), i = mk('input'); i.type = 'radio'; i.name = 'rate-' + k; i.value = n; l.append(i, String(n)); d.append(l); } w.append(mk('span', name), d); $('pRate').append(w); }
+const ticked = id => [...$(id).querySelectorAll(':checked')].map(i => i.value);
+const profile = () => ({ experience:$('pExp').value, timeline:$('pTime').value, daily:$('pDaily').value, challenges:ticked('pHard'), duties:ticked('pDone'), self_ratings:Object.fromEntries(Object.keys(RATED).map(k => [k, Number(document.querySelector(`[name=rate-${k}]:checked`)?.value) || null])) });
+function testNote() { const f = document.querySelector('[name=field]:checked')?.value; $('testNote').textContent = kind === 'switch' && full.includes(f) ? '15 questions: 10 quick ones with options, then 5 to answer aloud. Allow about 20 minutes.' : '5 questions to answer aloud. Allow about 12 minutes.'; }
+$('fields').onchange = testNote;
 const pickKind = () => { kind = document.querySelector('[name=kind]:checked').value; 
   const grow = kind === 'switch' && document.querySelector('[name=path]:checked').value === 'grow';
-  $('pathBox').hidden = kind !== 'switch'; $('levels').hidden = !grow; $('fieldTitle').textContent = grow ? 'Which field do you work in?' : 'Which field do you want to work in?'; startLabel(); };
+  $('pathBox').hidden = kind !== 'switch'; $('levels').hidden = !grow; $('profileBox').hidden = kind !== 'switch'; testNote(); $('fieldTitle').textContent = grow ? 'Which field do you work in?' : 'Which field do you want to work in?'; startLabel(); };
 document.querySelectorAll('[name=kind],[name=path]').forEach(i => i.onchange = pickKind); pickKind();
 document.querySelectorAll('[data-kind]').forEach(a => a.addEventListener('click', () => { document.querySelector(`[name=kind][value=${a.dataset.kind}]`).checked = true; pickKind(); }));
 $('form').onsubmit = async e => {
@@ -369,12 +401,13 @@ $('form').onsubmit = async e => {
   if (kind === 'switch' && ($('resume').value.trim().length < 30 || $('goal').value.trim().length < 10)) { msg.textContent = ERRORS.background; $('aboutBox').scrollIntoView(); return; }
   const path = document.querySelector('[name=path]:checked').value;
   if (kind === 'switch' && path === 'grow' && $('nowLevel').value === $('nextLevel').value) { msg.textContent = ERRORS.level; return; }
+  if (kind === 'switch' && !$('pExp').value) { msg.textContent = 'Choose your experience, so the questions fit your level.'; $('pExp').focus(); return; }
   busy = true; msg.textContent = ''; btn.disabled = true; btn.textContent = credits[kind] ? 'Preparing your first question…' : 'Opening payment…';
   speak(''); play(SILENCE); // lets phones play the voice later, because this runs inside the tap
   try {
     if (!credits[kind]) { await buy(); return; }
-    const r = await api('start', { kind, category:field, job_description:jd, language:lang, focus:$('focus').value, resume:$('resume').value, goal:$('goal').value, path, current_level:$('nowLevel').value, target_level:$('nextLevel').value });
-    session = r.session; total = r.total; question = r.question; audio = r.audio; step = 1; turns = []; setCredits({ ...credits, [kind]:r.credits_left }); ask();
+    const r = await api('start', { kind, category:field, job_description:jd, language:lang, focus:$('focus').value, resume:$('resume').value, goal:$('goal').value, path, current_level:$('nowLevel').value, target_level:$('nextLevel').value, profile:profile() });
+    session = r.session; total = r.total; question = r.question; audio = r.audio; step = 1; turns = []; setCredits({ ...credits, [kind]:r.credits_left }); quizN = r.quiz.length; quizN ? startQuiz(r.quiz) : ask();
   } catch (err) { msg.textContent = err.message; if (err.code === 'no_credits') setCredits({ ...credits, [kind]:0 }); }
   finally { busy = false; btn.disabled = false; startLabel(); }
 };
@@ -407,11 +440,37 @@ $('mic').onclick = () => {
   try { r.start(); micLabel(true); } catch { rec = null; }
 };
 
+// ---------- quick questions with options ----------
+let quizList = [], quizAt = 0, picks = {};
+const stepBar = (id, n, at) => $(id).replaceChildren(...Array.from({ length:n }, (_, i) => { const x = document.createElement('i'); x.className = i + 1 < at ? 'past' : i + 1 === at ? 'on' : ''; return x; }));
+function startQuiz(list) { quizList = list; quizAt = 0; picks = store.get('picks-' + session) || {}; while (quizAt < list.length - 1 && list[quizAt].id in picks) quizAt++; askQuiz(); }
+function askQuiz() {
+  const q = quizList[quizAt]; show('quiz'); $('quizMsg').textContent = ''; stepBar('quizSteps', quizList.length, quizAt + 1);
+  $('quizNo').textContent = `Question ${quizAt + 1} of ${quizN + total}, ${q.topic}`; $('quizQ').textContent = q.question; $('quizNext').textContent = quizAt + 1 < quizList.length ? 'Next question' : 'Go to the spoken questions';
+  $('quizOpts').replaceChildren(...[...q.options, "I'm not sure"].map((t, i) => { const l = mk('label'), n = mk('input'); n.type = 'radio'; n.name = 'opt'; n.value = i; n.required = true; n.checked = picks[q.id] === i; l.append(n, mk('span', t)); return l; }));
+}
+$('quizForm').onsubmit = async e => {
+  e.preventDefault(); if (busy) return; picks[quizList[quizAt].id] = Number(document.querySelector('[name=opt]:checked').value); store.set('picks-' + session, picks);
+  if (quizAt + 1 < quizList.length) { quizAt++; askQuiz(); return; }
+  busy = true; $('quizNext').disabled = true; $('quizMsg').textContent = ''; clip.play().catch(() => {});
+  try { await api('quiz', { session, picks }); try { localStorage.removeItem('picks-' + session); } catch {} ask(); } catch (err) { $('quizMsg').textContent = err.message; }
+  finally { busy = false; $('quizNext').disabled = false; }
+};
+$('resumeBtn').onclick = async () => {
+  if (busy) return; busy = true; $('resumeBtn').disabled = true; speak(''); play(SILENCE);
+  try {
+    const r = await api('resume'); if (!r.session) { $('openBox').hidden = true; return; }
+    session = r.session; kind = r.kind; lang = r.language; total = r.total; step = r.step; question = r.question; audio = r.audio; turns = r.turns; quizN = r.quiz_total;
+    if (step > total) { busy = false; return finish(); } r.quiz.length ? startQuiz(r.quiz) : ask();
+  } catch (e) { $('setupMsg').textContent = e.message; }
+  finally { busy = false; $('resumeBtn').disabled = false; }
+};
+
 // ---------- interview ----------
 function ask() {
   show('room'); result = null; $('result').hidden = true; $('answerBox').hidden = false; $('answer').value = ''; $('roomMsg').textContent = '';
-  $('steps').replaceChildren(...Array.from({ length:total }, (_, i) => { const x = document.createElement('i'); x.className = i + 1 < step ? 'past' : i + 1 === step ? 'on' : ''; return x; }));
-  $('qNo').textContent = `Question ${step} of ${total}`; $('question').textContent = question; $('question').lang = lang; sayQuestion();
+  stepBar('steps', total, step);
+  $('qNo').textContent = `Question ${quizN + step} of ${quizN + total}`; $('question').textContent = question; $('question').lang = lang; sayQuestion();
 }
 $('replay').onclick = sayQuestion;
 $('submit').onclick = async () => {
@@ -446,8 +505,7 @@ async function finish() {
 }
 $('retry').onclick = finish;
 $('print').onclick = () => print();
-const store = { get:k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set:(k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
-const percent = turns => Math.round(turns.reduce((n, t) => n + t.score, 0) / turns.length * 10);
+const sums = d => d.max ? [d.points, d.max] : [d.turns.reduce((n, t) => n + t.score, 0), d.turns.length * 10], percent = d => { const [got, max] = sums(d); return Math.round(got / max * 100); };
 let shown = null;
 // The report is a set of sheets: one after another on screen, one per printed page (the plan and answers may take more).
 function render(d) {
@@ -460,13 +518,13 @@ function render(d) {
   const sheet = (label, title, id) => { const s = el('section', '', 'sheetR'), h = en('h2', title); if (id) h.id = id; const br = en('div', '', 'brand'); br.append(el('b', 'Vrisama'), el('span', 'Tech Talks with Manju, ai.vrisama.in')); s.append(br, en('p', label, 'eyebrow'), h); box.append(s); return s; };
   const items = (s, t, a) => { if (!a.length) return; const u = el('ul'); a.forEach(x => u.append(el('li', x))); s.append(en('h3', t), u); };
   const note = (label, txt) => { const n = el('div', '', 'note'); n.append(en('b', label, 'cap'), el('p', txt)); return n; };
-  const pc = percent(d.turns), points = d.turns.reduce((n, t) => n + t.score, 0), max = d.turns.length * 10, skill = i => (r.skills || [])[i] || 'Question ' + (i + 1);
+  const pc = percent(d), [points, max] = sums(d), quick = d.quiz || [], skill = i => (r.skills || [])[i] || 'Question ' + (i + 1);
   const level = d.path === 'grow' && [...$('nextLevel').options].find(o => o.value === d.target_level), when = past.find(x => x.id === d.id);
   const field = FIELDS[d.category || (when && when.category)] || 'Your job description';
 
   // 1. At a glance
   let s = sheet((d.kind === 'switch' ? 'Career test, ' : 'Mock interview, ') + new Date(when ? when.created_at : Date.now()).toLocaleDateString('en-IN', { day:'numeric', month:'long', year:'numeric' }), 'Your interview at a glance');
-  const top = en('div', '', 'glance'), left = el('div'), big = el('p', '', 'big'), art = document.querySelector('.view').cloneNode(true), name = el('input'), key = 'name-' + (user && user.id || '');
+  const top = en('div', '', 'glance'), left = el('div'), big = el('p', '', 'big'), art = document.querySelector('.view').cloneNode(true), name = el('input'), key = 'name-' + (user || '');
   art.setAttribute('class', 'art'); art.innerHTML = art.innerHTML.replace(/(id="|url\(#|href="#)([\w-]+)/g, '$1$2-r');
   name.id = 'reportName'; name.placeholder = 'Add your name'; name.maxLength = 60; name.setAttribute('aria-label', 'Your name on the report'); name.value = store.get(key) || ''; name.oninput = () => store.set(key, name.value);
   big.append(el('b', pc + '%'), el('span', `${points} / ${max} points`));
@@ -475,7 +533,15 @@ function render(d) {
   s.append(top, tiles, el('h3', r.headline || 'How it went'), el('p', r.verdict));
   if (r.next_step) s.append(note('First exercise: 20 minutes', r.next_step));
   if (r.plan.length) { const a = en('a', 'Go to my 30-day plan', 'plain'); a.id = 'toPlan'; a.href = '#plan'; s.append(a); }
-  s.append(en('p', `Each question carries 10 points. An AI scored this from your own answers. It is for practice, and does not predict a hiring decision.`, 'fine'));
+  s.append(en('p', (quick.length ? 'Quick questions carry 5 points each and spoken ones 10. The app marks the quick ones; an AI' : 'Each question carries 10 points. An AI') + `  scores what you say. This is for practice, and does not predict a hiring decision.`, 'fine'));
+
+  const barRows = rows => { const best = Math.max(...rows.map(x => x[1])), b = el('div', '', 'bars'); rows.forEach(([n, v, t]) => { const w = el('div', '', 'row' + (v === best ? ' best' : '')), tr = el('div', '', 'track'), f = el('i'); tr.setAttribute('aria-hidden', 'true'); f.style.width = v + '%'; tr.append(f); w.append(el('span', n), tr, en('b', t)); b.append(w); }); return b; };
+  // Topics, and how the person sees themselves
+  if ((d.topics || []).length) {
+    s = sheet('Skill map', 'Your score in each topic'); const rows = d.topics.map(t => [t.topic, Math.round(t.got / t.max * 100)]).sort((a, b) => b[1] - a[1]); s.append(barRows(rows.map(([n, v]) => [n, v, v + '%'])), en('p', 'Each topic rests on one to three questions, so use it as a guide to what to practise, not as a certificate.', 'fine'));
+    const both = Object.entries(RATED).filter(([k]) => d.self_ratings && d.self_ratings[k] && r.ratings && r.ratings[k]);
+    if (both.length) { const t = en('table', '', 'vs'), h = el('tr'); ['Out of 5', 'You said', 'Interview'].forEach(x => h.append(el('th', x))); t.append(h); both.forEach(([k, n]) => { const q = el('tr'); q.append(el('td', n), el('td', String(d.self_ratings[k])), el('td', String(r.ratings[k]))); t.append(q); }); s.append(en('h3', 'How you see yourself, and what the interview showed'), t); }
+  }
 
   // 2. Skills and jobs
   if (r.strengths.length || r.gaps.length) {
@@ -492,19 +558,23 @@ function render(d) {
     w.append(h, el('p', t.feedback), mine, en('b', 'A stronger answer', 'cap'), el('p', t.sample_answer));
     const f = (r.followups || [])[i]; if (f) { const q = el('p', '', 'follow'); q.append(en('b', 'Be ready for this next: '), f); w.append(q); } s.append(w); });
 
+  if (quick.length) {
+    s = sheet('Quick questions', `${quick.filter(x => x.ok).length} of ${quick.length} right`);
+    quick.forEach(x => { const w = en('div', '', 'quick'), p = el('p'); w.append(el('h3', x.question)); p.append(el('span', x.ok ? 'Right: ' : x.pick ? 'Not right: ' : 'Not sure', x.ok ? 'ok' : 'no'), x.pick || ''); w.append(p); if (!x.ok) w.append(el('p', 'Right answer: ' + x.right)); w.append(el('p', x.why, 'fine')); s.append(w); });
+  }
+
   // 4. Plan: one task a day, with boxes to tick. Reports made before this design have a few tasks a week instead.
   if (r.plan.length) {
     s = sheet('Practice calendar', 'Your 30-day plan', 'plan'); const daily = r.plan.reduce((n, p) => n + p.tasks.length, 0) >= 25, k = 'plan-' + d.id, done = new Set(store.get(k) || []); let n = 0;
-    s.append(en('p', 'About 20 minutes a day. Your ticks stay on this device.', 'fine'));
+    s.append(en('p', `About ${d.daily || '20 minutes'} a day. Your ticks stay on this device.`, 'fine'));
     r.plan.forEach(p => { const g = el('div', '', 'week'); g.append(el('h3', (p.days ? 'Days ' + p.days + ': ' : '') + p.focus));
       p.tasks.forEach(t => { const i = n++; if (i >= 30) return; const l = el('label'), c = el('input'); c.type = 'checkbox'; c.checked = done.has(i); c.onchange = () => { c.checked ? done.add(i) : done.delete(i); store.set(k, [...done]); };
         l.append(c); if (daily) l.append(en('b', 'Day ' + (i + 1))); l.append(el('span', t)); g.append(l); }); s.append(g); });
   }
 
   // 5. Progress
-  s = sheet('Progress', 'How your answers compare'); const best = Math.max(...d.turns.map(t => t.score)), b = el('div', '', 'bars');
-  d.turns.forEach((t, i) => { const w = el('div', '', 'row' + (t.score === best ? ' best' : '')), tr = el('div', '', 'track'), f = el('i'); tr.setAttribute('aria-hidden', 'true'); f.style.width = t.score * 10 + '%'; tr.append(f); w.append(el('span', skill(i)), tr, en('b', t.score + ' / 10')); b.append(w); });
-  s.append(b); const hist = en('div'); hist.id = 'history'; s.append(hist);
+  s = sheet('Progress', 'How your answers compare'); s.append(barRows(d.turns.map((t, i) => [skill(i), t.score * 10, t.score + ' / 10'])));
+  const hist = en('div'); hist.id = 'history'; s.append(hist);
   progress(d, pc);
 }
 // Past interviews: the count, and a line through the last five scores.
@@ -513,17 +583,17 @@ async function progress(d, pc) {
   if (!past.some(x => x.id === d.id)) await refresh();
   if (shown !== d.id) return;
   const at = past.findIndex(x => x.id === d.id), before = at < 0 ? 0 : past.length - at - 1, plus = past.length >= 30 ? '+' : '';
-  $('tiles').replaceChildren(...[['Previous interviews', before + plus], ['Total completed', past.length + plus], ['Average answer', d.overall + ' / 10']].map(([t, v]) => { const c = el('div'); c.append(el('p', t, 'cap'), el('b', String(v))); return c; }));
+  $('tiles').replaceChildren(...[['Previous interviews', before + plus], ['Total completed', past.length + plus], ['Average answer', d.overall + ' / 10'], ...(d.quiz && d.quiz.length ? [['Quick questions', d.quiz.filter(x => x.ok).length + ' / ' + d.quiz.length]] : [])].map(([t, v]) => { const c = el('div'); c.append(el('p', t, 'cap'), el('b', String(v))); return c; }));
   const rows = [];
-  for (const x of past.slice(0, 5)) { if (x.id === d.id) { rows.unshift([x, pc]); continue; } try { rows.unshift([x, percent((await api('report', { id:x.id })).turns)]); } catch {} }
+  for (const x of past.slice(0, 5)) { if (x.id === d.id) { rows.unshift([x, pc]); continue; } try { rows.unshift([x, percent(await api('report', { id:x.id }))]); } catch {} }
   if (shown !== d.id || !$('history') || !rows.length) return;
   const X = i => rows.length === 1 ? 110 : 80 + i * 480 / (rows.length - 1), Y = v => 170 - v * 1.4, day = x => new Date(x.created_at).toLocaleDateString('en-IN', { day:'numeric', month:'short' });
   const g = document.createElement('div'); g.className = 'line';
   g.innerHTML = `<svg viewBox="-12 0 632 210" role="img" aria-label="Interview scores, oldest first: ${rows.map(([x, v]) => `${day(x)} ${v}%`).join(', ')}">${[0, 25, 50, 75, 100].map(v => `<path d="M46 ${Y(v)}H610" class="grid"/><text x="38" y="${Y(v) + 4}" text-anchor="end">${v}%</text>`).join('')}<path class="run" d="M${rows.map(([, v], i) => X(i) + ' ' + Y(v)).join('L')}"/>${rows.map(([x, v], i) => `<circle cx="${X(i)}" cy="${Y(v)}" r="6"${x.id === d.id ? ' class="now"' : ''}/><text class="val" x="${X(i)}" y="${Y(v) - 13}" text-anchor="middle">${v}%</text><text x="${X(i)}" y="196" text-anchor="middle">${day(x)}</text>`).join('')}</svg>`;
   $('history').replaceChildren(el('h3', 'Interview history'), g, el('p', rows.length === 1 ? 'This is your first point. Take another interview after your 30 days and it is added here by itself.' : 'Your latest interviews, oldest first. Compare the same field and level for a fair picture.', 'fine'));
 }
-$('again').onclick = () => show('setup');
-window.addEventListener('beforeunload', e => { if (!$('room').hidden || busy) e.preventDefault(); });
+$('again').onclick = () => { show('setup'); refresh(); };
+window.addEventListener('beforeunload', e => { if (!$('room').hidden || !$('quiz').hidden || busy) e.preventDefault(); });
 })();
 </script>
 </body>
