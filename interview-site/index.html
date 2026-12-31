@@ -107,6 +107,8 @@ input[type=file]::file-selector-button{font:inherit;font-weight:600;color:var(--
 .score{font-size:54px;line-height:1;font-weight:800;letter-spacing:-.03em;color:var(--violet)}.score small{font-size:18px;font-weight:500;color:var(--soft);letter-spacing:0}
 .better{background:var(--mint);border-radius:12px;padding:15px 18px;margin-top:20px}
 .pair{display:flex;flex-wrap:wrap;gap:12px 36px}#report h2{margin:30px 0 8px}#report ul{margin:0;padding-left:22px}#report li{margin:6px 0}.stage{display:grid;grid-template-columns:82px 1fr;gap:12px;border-top:1px solid var(--line);padding:14px 0}.stage>b{font-size:17px;color:var(--violet)}.tomorrow{background:var(--mint);padding:18px;margin-top:26px;border-radius:12px}
+.bars{margin-top:12px;display:grid;gap:10px;max-width:620px}.row{display:grid;grid-template-columns:132px 1fr 52px;gap:12px;align-items:center;font-size:15px}.track{height:14px;background:var(--mist);border-radius:4px;overflow:hidden}.track i{display:block;height:100%;background:var(--violet);border-radius:0 4px 4px 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.row b{font-variant-numeric:tabular-nums}#charts h2{margin:30px 0 4px}#toPlan{display:inline-block;margin-top:14px}
+@media(max-width:480px){.row{grid-template-columns:104px 1fr 44px;gap:8px;font-size:14px}}
 .turn{border-top:1px solid var(--line);padding:20px 0}.turn h3{font-size:17px;line-height:1.35}.turn p{margin-top:8px}
 footer a{color:var(--violet)}footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line);margin-top:44px;padding-top:16px}
 @media print{.bar,.go,.plain,.msg{display:none!important}body{background:#fff;font-size:12pt}}
@@ -212,10 +214,12 @@ footer a{color:var(--violet)}footer{color:var(--soft);font-size:14px;border-top:
 
 <main id="done" hidden tabindex="-1">
 <h2 id="doneTitle"></h2>
-<div class="pair"><p class="score"><span id="ready"></span><small>% ready</small></p><p class="score"><span id="overall"></span><small> / 10 in the interview</small></p></div>
+<div class="pair" id="pair"><p class="score"><span id="ready"></span><small>% ready</small></p><p class="score"><span id="overall"></span><small> / 10 in the interview</small></p></div>
+<a class="plain" id="toPlan" href="#plan" hidden>Go to my 30-day plan</a>
+<div id="charts"></div>
 <div id="report"></div>
 <p class="msg" id="doneMsg" role="alert"></p><button class="go" id="retry" type="button" hidden>Try again</button>
-<h2>Your answers</h2><div id="turns"></div>
+<div id="answersBox"><h2>Your answers</h2><div id="turns"></div></div>
 <button class="go" id="print" type="button">Print or save as PDF</button>
 <button class="go" id="again" type="button">Set up another interview</button>
 </main>
@@ -285,12 +289,14 @@ async function buy() {
       msg.textContent = 'Your payment is still being confirmed. Reload this page in a few minutes. Do not pay again.';
     } }).open();
 }
+let past = []; // finished interviews, newest first
 function listReports(list) {
-  $('reports').replaceChildren(...list.map(r => {
+  past = list; const count = document.createElement('p'); count.style.fontWeight = 700; count.textContent = list.length ? `Interviews done: ${list.length}${list.length >= 30 ? '+' : ''}` : '';
+  $('reports').replaceChildren(count, ...list.map(r => {
     const d = document.createElement('div'), o = document.createElement('button'), x = document.createElement('button'); o.type = x.type = 'button'; o.className = x.className = 'plain';
     const name = `${NAMES[r.kind]}, ${FIELDS[r.category] || 'job description'}, ${new Date(r.created_at).toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' })}`;
     o.textContent = name[0].toUpperCase() + name.slice(1); x.textContent = 'Delete'; x.setAttribute('aria-label', 'Delete ' + name);
-    o.onclick = async () => { try { render(await api('report', { id:r.id })); } catch (e) { $('authMsg').textContent = e.message; } };
+    o.onclick = async () => { try { render(await api('report', { id:r.id })); progress(r.id); } catch (e) { $('authMsg').textContent = e.message; } };
     x.onclick = async () => { if (!confirm('Delete this result? It cannot be brought back.')) return; try { await api('delete_report', { id:r.id }); d.remove(); } catch (e) { $('authMsg').textContent = e.message; } };
     d.append(o, x); return d; }));
 }
@@ -426,17 +432,30 @@ const mean = () => Math.round(turns.reduce((n, t) => n + t.score, 0) / turns.len
 const el = (tag, txt, cls) => { const e = document.createElement(tag); if (txt) e.textContent = txt; if (cls) e.className = cls; return e; };
 async function finish() {
   if (busy) return; busy = true;
-  render({ title:'Writing your results. This can take a minute.', overall:mean(), report:null, turns, language:lang });
+  render({ title:'Writing your results', waiting:true, overall:mean(), report:null, turns, language:lang });
   try {
-    render(await api('finish', { session })); refresh();
-  } catch (e) { $('doneTitle').textContent = 'Your results are not ready'; $('doneMsg').textContent = e.message; $('retry').hidden = e.code === 'expired' || e.code === 'retries'; }
+    const d = await api('finish', { session }); render(d); await refresh(); progress(d.id);
+  } catch (e) { $('answersBox').hidden = $('pair').hidden = $('again').hidden = false; $('doneTitle').textContent = 'Your results are not ready'; $('doneMsg').textContent = e.message; $('retry').hidden = e.code === 'expired' || e.code === 'retries'; }
   finally { busy = false; }
 }
 $('retry').onclick = finish;
 $('print').onclick = () => print();
+const bars = rows => { const b = el('div', '', 'bars'); rows.forEach(([name, n]) => { const w = el('div', '', 'row'), t = el('div', '', 'track'), i = el('i'); t.setAttribute('aria-hidden', 'true'); i.style.width = n * 10 + '%'; t.append(i); w.append(el('span', name), t, el('b', `${n}/10`)); b.append(w); }); return b; };
+// How this person's interviews have gone over time: up to the last five.
+async function progress(id) {
+  shown = id; const n = past.length; if (!n) return;
+  const rows = [];
+  if (n > 1) for (const r of past.slice(0, 5)) { try { const d = await api('report', { id:r.id }); rows.unshift([new Date(r.created_at).toLocaleDateString('en-IN', { day:'numeric', month:'short' }) + (r.id === id ? ' (this)' : ''), d.overall]); } catch {} }
+  if (shown !== id || $('done').hidden) return;
+  const box = el('div'); box.append(el('h2', 'Your progress'), el('p', `Interviews done so far: ${n}${n >= 30 ? '+' : ''}.` + (n === 1 ? ' Take another one after practising, and your scores will be compared here.' : rows.length > 1 ? ' Average score in your latest ones, oldest first:' : '')));
+  if (rows.length > 1) box.append(bars(rows)); $('charts').append(box);
+}
+let shown = null;
 function render(d) {
+  shown = null; $('charts').replaceChildren(); $('answersBox').hidden = $('pair').hidden = $('again').hidden = !!d.waiting; $('toPlan').hidden = !d.report || !d.report.plan.length;
+  if (d.report && d.turns.length) $('charts').append(el('h2', 'Score for each question'), bars(d.turns.map((t, i) => ['Question ' + (i + 1), t.score])));
   const r = d.report, box = $('report'); box.replaceChildren(); box.lang = d.language;
-  $('doneTitle').textContent = d.title || (d.kind === 'switch' ? 'Your career report' : 'Your interview results'); $('doneMsg').textContent = ''; $('retry').hidden = true; $('print').hidden = !r;
+  $('doneTitle').textContent = d.title || (d.kind === 'switch' ? 'Your career report' : 'Your interview results'); $('doneMsg').textContent = d.waiting ? 'This takes about a minute. Keep this page open: your report comes up here by itself. If you do leave, find it later under Your account.' : ''; $('retry').hidden = true; $('print').hidden = !r;
   $('overall').textContent = d.overall; $('ready').parentNode.hidden = !r || r.readiness === null;
   const head = t => { const h = el('h2', t); h.lang = 'en'; box.append(h); };
   const items = (t, a) => { if (!a.length) return; head(t); const u = el('ul'); a.forEach(x => u.append(el('li', x))); box.append(u); };
@@ -446,7 +465,7 @@ function render(d) {
     items('What you did well', r.strengths); items('What carries over from your work now', r.carries_over);
     if (r.gaps.length) { head('Gaps to close'); const u = el('ul'); r.gaps.forEach(g => { const li = el('li'); li.append(el('strong', g.skill), document.createElement('br'), g.action); u.append(li); }); box.append(u); }
     items('Jobs to aim for first', r.roles);
-    if (r.plan.length) head('Your next 30 days'); r.plan.forEach(p => { const s = el('div', '', 'stage'), c = el('div'), u = el('ul'); c.append(el('strong', p.focus)); p.tasks.forEach(t => u.append(el('li', t))); c.append(u); const n = el('b', p.days); s.append(n, c); box.append(s); });
+    if (r.plan.length) { head('Your 30-day plan'); box.lastChild.id = 'plan'; } r.plan.forEach(p => { const s = el('div', '', 'stage'), c = el('div'), u = el('ul'); c.append(el('strong', p.focus)); p.tasks.forEach(t => u.append(el('li', t))); c.append(u); const n = el('b', p.days); s.append(n, c); box.append(s); });
     if (r.next_step) { const t = el('div', '', 'tomorrow'), b = el('strong', 'Do this next'); b.lang = 'en'; t.append(b, el('p', r.next_step)); box.append(t); }
   }
   $('turns').replaceChildren(...d.turns.map(t => { const w = el('div', '', 'turn'); w.lang = d.language;
