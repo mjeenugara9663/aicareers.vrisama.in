@@ -3,17 +3,21 @@
 // actions: status, buy, settle, start, answer, finish, report, delete_report. Starting costs 1 paid credit of its kind:
 // "interview" (interview with scores) or "switch" (career test: interview plus full report,
 // for changing field or moving up in the same field).
-// Secrets: ANTHROPIC_API_KEY, RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET.
+// Secrets: AICREDITS_API_KEY (or ANTHROPIC_API_KEY for a direct Anthropic account), RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET.
 // Optional: INTERVIEW_MODEL (questions and scores), INTERVIEW_REPORT_MODEL (final report), INTERVIEW_ORIGINS (extra allowed sites, comma separated).
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 
 const env = (k: string, d = "") => (Deno.env.get(k) || d).trim();
 const SB = env("SUPABASE_URL");
 const KEY = env("SUPABASE_SERVICE_ROLE_KEY");
-const AI_URL = env("ANTHROPIC_BASE", "https://api.anthropic.com") + "/v1/messages";
-const AI_KEY = env("ANTHROPIC_API_KEY");
-const AI_MODEL = env("INTERVIEW_MODEL", "claude-haiku-5-5"); // low cost: called for every question
-const REPORT_MODEL = env("INTERVIEW_REPORT_MODEL", "claude-sonnet-5-6"); // called once per interview
+// AICredits takes the same Messages format as Anthropic, with a Bearer key. It is used when its key is set.
+const AIC_KEY = env("AICREDITS_API_KEY");
+const AI_KEY = AIC_KEY || env("ANTHROPIC_API_KEY");
+const AI_URL = env("AI_MESSAGES_BASE", AIC_KEY ? "https://api.aicredits.in" : "https://api.anthropic.com") + "/v1/messages";
+const AI_AUTH: Record<string, string> = AIC_KEY ? { Authorization: `Bearer ${AIC_KEY}` } : { "x-api-key": AI_KEY };
+const SONNET = AIC_KEY ? "anthropic/claude-sonnet-5.6" : "claude-sonnet-5-6";
+const AI_MODEL = env("INTERVIEW_MODEL", SONNET); // questions and scores
+const REPORT_MODEL = env("INTERVIEW_REPORT_MODEL", SONNET); // final report
 const RZP_ID = env("RAZORPAY_KEY_ID");
 const RZP_SECRET = env("RAZORPAY_KEY_SECRET");
 const RZP_BASE = env("RAZORPAY_BASE", "https://api.razorpay.com/v1");
@@ -120,7 +124,7 @@ async function ai(model: string, system: string, payload: unknown, valid: (o: an
     try {
       r = await fetch(AI_URL, {
         method: "POST", signal: AbortSignal.timeout(70000),
-        headers: { "Content-Type": "application/json", "x-api-key": AI_KEY, "anthropic-version": "2023-06-01" },
+        headers: { "Content-Type": "application/json", ...AI_AUTH, "anthropic-version": "2023-06-01" },
         body: JSON.stringify({ model, max_tokens: 8000, system, messages: [{ role: "user", content: JSON.stringify(payload) }] }),
       });
       body = await r.text();
