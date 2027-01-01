@@ -272,7 +272,7 @@ const ERRORS = {
   expired:'This interview has ended or expired. Start a new one.', retries:'This interview has had too many retries. End it to get your report.',
   refunded:'The interviewer is not available right now. Your payment is safe: this one is back in your account. Try again later.',
   busy:'Still reading your last answer. Try again in a moment.', answer:'Speak or type an answer first.'};
-let lang = 'en', user = null, session, total = 5, step = 1, question = '', audio = null, result = null, turns = [], credits = { interview:0, switch:0 }, prices = {}, kind = 'switch', canPay = false, busy = false, full = [], quizN = 0;
+let lang = 'en', user = null, session, total = 5, step = 1, question = '', audio = null, result = null, turns = [], credits = { interview:0, switch:0 }, prices = {}, kind = 'switch', canPay = false, busy = false, full = null, quizN = 0;
 
 async function api(action, data = {}) {
   let r, j;
@@ -388,8 +388,8 @@ $('pHard').onchange = () => { const on = $('pHard').querySelectorAll(':checked')
 for (const [k, name] of Object.entries(RATED)) { const w = mk('div'), d = mk('div'); w.className = 'rate'; w.setAttribute('role', 'radiogroup'); w.setAttribute('aria-label', name); for (let n = 1; n <= 5; n++) { const l = mk('label'), i = mk('input'); i.type = 'radio'; i.name = 'rate-' + k; i.value = n; l.append(i, String(n)); d.append(l); } w.append(mk('span', name), d); $('pRate').append(w); }
 const ticked = id => [...$(id).querySelectorAll(':checked')].map(i => i.value);
 const profile = () => ({ experience:$('pExp').value, timeline:$('pTime').value, daily:$('pDaily').value, challenges:ticked('pHard'), duties:ticked('pDone'), self_ratings:Object.fromEntries(Object.keys(RATED).map(k => [k, Number(document.querySelector(`[name=rate-${k}]:checked`)?.value) || null])) });
-function testNote() { const f = document.querySelector('[name=field]:checked')?.value; $('testNote').textContent = kind === 'switch' && full.includes(f) ? '15 questions: 10 quick ones with options, then 5 to answer aloud. Allow about 20 minutes.' : '5 questions to answer aloud. Allow about 12 minutes.'; }
-$('fields').onchange = testNote;
+function testNote() { const f = document.querySelector('[name=field]:checked')?.value; const quick = kind === 'switch' && (f ? !full || full.includes(f) : !$('jd').value.trim()); $('testNote').textContent = quick ? '15 questions: 10 quick ones with options, then 5 to answer aloud. Allow about 20 minutes.' : '5 questions to answer aloud. Allow about 12 minutes.'; }
+$('fields').onchange = $('jd').oninput = testNote;
 const pickKind = () => { kind = document.querySelector('[name=kind]:checked').value; 
   const grow = kind === 'switch' && document.querySelector('[name=path]:checked').value === 'grow';
   $('pathBox').hidden = kind !== 'switch'; $('levels').hidden = !grow; $('profileBox').hidden = kind !== 'switch'; testNote(); $('fieldTitle').textContent = grow ? 'Which field do you work in?' : 'Which field do you want to work in?'; startLabel(); };
